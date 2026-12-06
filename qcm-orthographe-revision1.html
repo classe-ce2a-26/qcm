@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révision orthographe - lundi</title>
+<title>Je révise l'orthographe : leçons 5, 7 et 8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
 <style>
@@ -57,20 +57,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Andika,"Comic 
 @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 </style>
 <div class="wrap">
-  <div class="top"><h1>Je révise l’orthographe</h1><div class="dots" id="dots" aria-label="Progression"></div></div>
+  <div class="top"><h1>Je révise l'orthographe : leçons 5, 7 et 8</h1><div class="dots" id="dots" aria-label="Progression"></div></div>
   <div class="card" id="card" aria-live="polite"></div>
 </div>
 <script>
 {
-const Q=[
- {q:"Quel mot est bien écrit ?",o:["important","inportant","imporrtant"],a:0,h:"Regarde la lettre qui vient après le son [in].",e:"Devant p, j'écris m : important.",w:{1:"Devant la lettre p, on n'écrit pas n mais m.",2:"Il n'y a qu'un r dans important."}},
- {q:"Quel mot est bien écrit ?",o:["la chanbre","la chambre","la champre"],a:1,h:"Quelle lettre vient après le son [an] ?",e:"Devant b, j'écris m : la chambre.",w:{0:"Devant la lettre b, on écrit m, pas n.",2:"On entend [b] et pas [p] : la chambre."}},
- {q:"Dans quel mot écrit-on n et pas m ?",o:["i…portant","e…tre","e…preinte"],a:1,h:"On écrit m seulement devant m, p et b.",e:"Devant t, on garde n : entre.",w:{0:"Devant p, on écrit m : important.",2:"Devant p, on écrit m : empreinte."}},
- {q:"Complète : « La chambre … une fenêtre. »",o:["a","à"],a:0,h:"Essaie de remplacer par « avait ».",e:"On peut dire « La chambre avait une fenêtre » : c'est le verbe avoir, on écrit « a ».",w:{1:"On peut dire « avait », donc c'est le verbe avoir : « a » sans accent."}},
- {q:"Complète : « La chaise est … gauche. »",o:["a","à"],a:1,h:"Essaie de remplacer par « avait ».",e:"On ne peut pas dire « avait gauche » : c'est la préposition « à ».",w:{0:"« La chaise est avait gauche » ne veut rien dire : il faut « à »."}},
- {q:"Quel mot est bien écrit ?",o:["impossible","imposible","impocible"],a:0,h:"Le son [s] est entre deux voyelles.",e:"Entre deux voyelles, pour faire [s], j'écris ss : impossible.",w:{1:"Avec un seul s entre deux voyelles, on entendrait [z].",2:"Le son [s] entre deux voyelles s'écrit ss."}},
- {q:"Quel mot est bien écrit ?",o:["un payssage","un paysage","un payzage"],a:1,h:"On entend [z] entre deux voyelles.",e:"La lettre s entre deux voyelles fait le son [z] : un paysage.",w:{0:"Avec ss, on entendrait [s] : « payssage ».",2:"Le son [z] entre deux voyelles s'écrit avec un s."}}
-];
+const Q=[{"s":"Leçon 5 : m devant m, b, p","r":"Devant m, b et p, j'écris m à la place de n. Exemples : la jambe, une tempête, emmener.","q":"Quel mot est bien écrit ?","o":["la jambe","la janbe"],"a":0,"h":"Quelle lettre vient après ?","e":"Devant b, j'écris m : la jambe.","w":{"1":"Devant b, on écrit m, pas n."}},{"s":"Leçon 5 : m devant m, b, p","r":"Devant m, b et p, j'écris m à la place de n. Exemples : la jambe, une tempête, emmener.","q":"Complète : une te…pête","o":["m","n"],"a":0,"h":"Regarde la lettre qui suit : p.","e":"Devant p, j'écris m : une tempête.","w":{"1":"Devant p, on écrit m."}},{"s":"Leçon 5 : m devant m, b, p","r":"Devant m, b et p, j'écris m à la place de n. Exemples : la jambe, une tempête, emmener.","q":"Complète : un po…pier","o":["n","m"],"a":1,"h":"Regarde la lettre qui suit : p.","e":"Devant p, j'écris m : un pompier.","w":{"0":"Devant p, on écrit m."}},{"s":"Leçon 5 : m devant m, b, p","r":"Devant m, b et p, j'écris m à la place de n. Exemples : la jambe, une tempête, emmener.","q":"Dans quel mot écrit-on n ?","o":["le ve…t","la cha…bre","un ti…bre"],"a":0,"h":"On écrit m seulement devant m, b, p.","e":"Devant t, je garde n : le vent.","w":{"1":"Devant b, on écrit m : la chambre.","2":"Devant b, on écrit m : un timbre."}},{"s":"Leçon 7 : a ou à","r":"« a » est le verbe avoir : je peux le remplacer par « avait ». « à » ne peut pas être remplacé par « avait ».","q":"Léo … un vélo rouge.","o":["a","à"],"a":0,"h":"Dis : « Léo avait un vélo rouge ».","e":"On peut dire « avait » : c'est le verbe avoir, j'écris « a ».","w":{"1":"On peut dire « avait », donc on écrit « a »."}},{"s":"Leçon 7 : a ou à","r":"« a » est le verbe avoir : je peux le remplacer par « avait ». « à » ne peut pas être remplacé par « avait ».","q":"Je vais … l'école.","o":["a","à"],"a":1,"h":"Dis : « Je vais avait l'école » : est-ce possible ?","e":"On ne peut pas dire « avait » : j'écris « à ».","w":{"0":"« Je vais avait l'école » ne veut rien dire."}},{"s":"Leçon 7 : a ou à","r":"« a » est le verbe avoir : je peux le remplacer par « avait ». « à » ne peut pas être remplacé par « avait ».","q":"Elle … froid.","o":["à","a"],"a":1,"h":"Dis : « Elle avait froid ».","e":"On peut dire « avait » : j'écris « a ».","w":{"0":"On peut dire « avait », donc on écrit « a »."}},{"s":"Leçon 7 : a ou à","r":"« a » est le verbe avoir : je peux le remplacer par « avait ». « à » ne peut pas être remplacé par « avait ».","q":"Il joue … la balle.","o":["à","a"],"a":0,"h":"Dis : « Il joue avait la balle » : est-ce possible ?","e":"On ne peut pas dire « avait » : j'écris « à ».","w":{"1":"« avait » ne va pas ici."}},{"s":"Leçon 8 : s ou ss","r":"Entre deux voyelles, s fait le son [z] : une rose. Pour faire le son [s] entre deux voyelles, j'écris ss : un poisson.","q":"Complète : un poi…on","o":["ss","s"],"a":0,"h":"On entend [s] entre deux voyelles.","e":"Pour faire [s] entre deux voyelles, j'écris ss : un poisson.","w":{"1":"Avec un seul s, on lirait [z] : poison !"}},{"s":"Leçon 8 : s ou ss","r":"Entre deux voyelles, s fait le son [z] : une rose. Pour faire le son [s] entre deux voyelles, j'écris ss : un poisson.","q":"Complète : une ro…e","o":["ss","s"],"a":1,"h":"On entend [z].","e":"Entre deux voyelles, s fait [z] : une rose.","w":{"0":"Avec ss, on entendrait [s]."}},{"s":"Leçon 8 : s ou ss","r":"Entre deux voyelles, s fait le son [z] : une rose. Pour faire le son [s] entre deux voyelles, j'écris ss : un poisson.","q":"Complète : une cai…e","o":["s","ss"],"a":1,"h":"On entend [s] entre deux voyelles.","e":"J'écris ss : une caisse.","w":{"0":"Avec un seul s, on entendrait [z]."}},{"s":"Leçon 8 : s ou ss","r":"Entre deux voyelles, s fait le son [z] : une rose. Pour faire le son [s] entre deux voyelles, j'écris ss : un poisson.","q":"Dans quel mot le s fait-il le son [z] ?","o":["la maison","la tasse"],"a":0,"h":"Cherche un seul s entre deux voyelles.","e":"Dans « maison », le s est entre deux voyelles : il fait [z].","w":{"1":"Dans « tasse », ss fait [s]."}}];
 let i=0,sel=null,done=false,hint=false,res=[];
 const card=document.getElementById('card'),dots=document.getElementById('dots');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -85,7 +77,7 @@ function draw(){
   fb=sel===x.a?`<div class="box ok pop"><b>Bravo, c'est juste !</b>${esc(x.e)}</div>`
    :`<div class="box ko pop"><b>Ce n'est pas la bonne réponse.</b>${esc(x.w[sel]||'')}<br>La bonne réponse est « ${esc(x.o[x.a])} ». ${esc(x.e)}</div>`;
  }
- card.innerHTML=`<p class="num">Question ${i+1} sur ${Q.length}</p><p class="q">${esc(x.q)}</p>
+ card.innerHTML=`${x.s?`<div class="box ok" style="margin:0 0 14px"><b>${esc(x.s)}</b>${esc(x.r)}</div>`:""}<p class="num">Question ${i+1} sur ${Q.length}</p><p class="q">${esc(x.q)}</p>
  <div class="opts">${x.o.map((t,k)=>{let c='opt';if(done){if(k===x.a)c+=' good';else if(k===sel)c+=' bad'}else if(k===sel)c+=' sel';return `<button class="${c}" data-k="${k}" ${done?'disabled':''}>${esc(t)}</button>`}).join('')}</div>
  ${fb}
  <div class="row">${done?`<button class="btn b-next" id="next">${i<Q.length-1?'Question suivante':'Voir mon résultat'}</button>`
