@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparer et ranger les nombres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+/* VOICE: calme, encourageant, pour un élève de CE2
+   IDEA: une fiche d'exercice de classe, une question à la fois
+   PICTURE: la carte-question elle-même, grandes réponses à toucher
+   COLOUR/TYPE: bleu français dominant, vert juste, rouge erreur, orange indice ; Andika (police conçue pour apprendre à lire)
+   LAYOUT: une colonne, progression en haut, boutons larges */
+:root{color-scheme:light dark;--bg:light-dark(#eef5fd,#0f1a26);--card:light-dark(#ffffff,#18283a);--ink:light-dark(#1b2633,#eef3f8);--soft:light-dark(#5b6b7c,#a9b8c8);--blue:#1c7ed6;--blueL:light-dark(#d9ebfb,#1d3a57);--ok:#2f9e44;--okL:light-dark(#e3f6e7,#183a24);--ko:#e03131;--koL:light-dark(#fde8e8,#3e1c1c);--hint:#e8590c;--hintL:light-dark(#fff1e6,#3a2615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Andika,"Comic Sans MS",Verdana,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.top h1{margin:0;font-size:24px;color:var(--blue)}
+.dots{display:flex;gap:8px}
+.dots span{width:16px;height:16px;border-radius:50%;background:var(--blueL);border:2px solid var(--blue)}
+.dots span.on{background:var(--blue)}
+.dots span.ok{background:var(--ok);border-color:var(--ok)}
+.dots span.ko{background:var(--ko);border-color:var(--ko)}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 4px 0 var(--blueL),0 10px 24px rgba(0,0,0,.08);border:3px solid var(--blue)}
+.num{font-size:16px;color:var(--soft);margin:0 0 4px}
+.q{font-size:24px;font-weight:700;margin:0 0 16px;line-height:1.35}
+.opts{display:grid;gap:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:22px;padding:14px 18px;min-height:58px;border-radius:14px;border:3px solid var(--blueL);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:4px solid var(--hint);outline-offset:2px}
+.opt.sel{border-color:var(--blue);background:var(--blueL)}
+.opt.good{border-color:var(--ok);background:var(--okL)}
+.opt.bad{border-color:var(--ko);background:var(--koL)}
+.opt[disabled]{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:inherit;font-size:20px;font-weight:700;padding:12px 20px;min-height:52px;border-radius:14px;border:0;cursor:pointer}
+.b-hint{background:var(--hintL);color:var(--hint);border:3px solid var(--hint)}
+.b-check{background:var(--blue);color:#fff;flex:1}
+.b-check[disabled]{opacity:.45;cursor:default}
+.b-next{background:var(--ok);color:#fff;flex:1}
+.box{margin-top:14px;padding:12px 16px;border-radius:14px;font-size:19px}
+.box.hint{background:var(--hintL);border-left:6px solid var(--hint)}
+.box.ok{background:var(--okL);border-left:6px solid var(--ok)}
+.box.ko{background:var(--koL);border-left:6px solid var(--ko)}
+.box b{display:block;font-size:21px}
+.end{text-align:center}
+.big{font-size:56px;font-weight:700;color:var(--blue);margin:6px 0}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+</style>
+<div class="wrap">
+  <div class="top"><h1>Comparer et ranger les nombres</h1><div class="dots" id="dots" aria-label="Progression"></div></div>
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<script>
+{
+const Q=[{"q": "Quel signe faut-il ? 5 254 … 5 285", "o": ["<", ">", "="], "a": 0, "h": "Les milliers et les centaines sont pareils : regarde les dizaines.", "e": "5 dizaines, c'est moins que 8 dizaines : 5 254 < 5 285.", "w": {"1": "5 254 est plus petit que 5 285.", "2": "Les deux nombres ne sont pas égaux."}}, {"q": "Quel signe faut-il ? 3 470 … 3 407", "o": ["<", ">", "="], "a": 1, "h": "Regarde les dizaines : 7 et 0.", "e": "7 dizaines, c'est plus que 0 dizaine : 3 470 > 3 407.", "w": {"0": "Compare les dizaines : 7 est plus grand que 0.", "2": "Les chiffres ne sont pas dans le même ordre."}}, {"q": "Pour comparer deux nombres, je regarde d'abord :", "o": ["les milliers", "les unités"], "a": 0, "h": "Je commence par le chiffre qui vaut le plus.", "e": "Je regarde d'abord les milliers, puis les centaines, les dizaines et les unités.", "w": {"1": "Les unités, c'est en dernier."}}, {"q": "Quel rangement est dans l'ordre croissant ?", "o": ["752 < 3 285 < 5 108 < 5 470", "5 470 > 5 108 > 3 285 > 752"], "a": 0, "h": "Croissant : du plus petit au plus grand.", "e": "L'ordre croissant va du plus petit au plus grand.", "w": {"1": "Ça, c'est l'ordre décroissant : du plus grand au plus petit."}}, {"q": "Quel nombre est le plus grand ?", "o": ["8 999", "9 001", "9 010"], "a": 2, "h": "Les milliers sont pareils pour 9 001 et 9 010 : regarde les dizaines.", "e": "9 010 a 1 dizaine, 9 001 n'en a pas : 9 010 est le plus grand.", "w": {"0": "8 999 a seulement 8 milliers.", "1": "9 001 a 0 dizaine, 9 010 en a 1."}}, {"q": "Encadre 4 650 entre deux milliers : 4 000 < 4 650 < …", "o": ["5 000", "4 700", "6 000"], "a": 0, "h": "Quel est le millier juste après 4 000 ?", "e": "4 650 est entre 4 000 et 5 000.", "w": {"1": "4 700 n'est pas un nombre entier de milliers.", "2": "6 000 est trop loin : le millier suivant est 5 000."}}, {"q": "Quel nombre peut-on intercaler ? 2 398 < … < 2 400", "o": ["2 399", "2 401", "2 389"], "a": 0, "h": "Il doit être plus grand que 2 398 et plus petit que 2 400.", "e": "2 399 est juste entre 2 398 et 2 400.", "w": {"1": "2 401 est plus grand que 2 400.", "2": "2 389 est plus petit que 2 398."}}];
+let i=0,sel=null,done=false,hint=false,res=[];
+const card=document.getElementById('card'),dots=document.getElementById('dots');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawDots(){dots.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'ko':k===i?'on':''}"></span>`).join('')}
+function draw(){
+ drawDots();
+ if(i>=Q.length){end();return}
+ const x=Q[i];
+ let fb='';
+ if(hint&&!done)fb=`<div class="box hint"><b>Indice</b>${esc(x.h)}</div>`;
+ if(done){
+  fb=sel===x.a?`<div class="box ok pop"><b>Bravo, c'est juste !</b>${esc(x.e)}</div>`
+   :`<div class="box ko pop"><b>Ce n'est pas la bonne réponse.</b>${esc(x.w[sel]||'')}<br>La bonne réponse est « ${esc(x.o[x.a])} ». ${esc(x.e)}</div>`;
+ }
+ card.innerHTML=`<p class="num">Question ${i+1} sur ${Q.length}</p><p class="q">${esc(x.q)}</p>
+ <div class="opts">${x.o.map((t,k)=>{let c='opt';if(done){if(k===x.a)c+=' good';else if(k===sel)c+=' bad'}else if(k===sel)c+=' sel';return `<button class="${c}" data-k="${k}" ${done?'disabled':''}>${esc(t)}</button>`}).join('')}</div>
+ ${fb}
+ <div class="row">${done?`<button class="btn b-next" id="next">${i<Q.length-1?'Question suivante':'Voir mon résultat'}</button>`
+  :`<button class="btn b-hint" id="hint">Indice</button><button class="btn b-check" id="check" ${sel===null?'disabled':''}>Vérifier</button>`}</div>`;
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;draw()});
+ const h=document.getElementById('hint');if(h)h.onclick=()=>{hint=true;draw()};
+ const c=document.getElementById('check');if(c)c.onclick=()=>{if(sel===null)return;done=true;res[i]=sel===Q[i].a;draw()};
+ const n=document.getElementById('next');if(n){n.onclick=()=>{i++;sel=null;done=false;hint=false;draw()};n.focus()}
+}
+function end(){
+ const s=res.filter(Boolean).length;
+ const m=s===Q.length?"Super ! Tu as tout juste.":s>=Q.length-1?"Très bien ! Relis la leçon pour la question ratée.":"Relis la leçon, puis recommence : tu vas y arriver.";
+ card.innerHTML=`<div class="end pop"><p class="num">Ton résultat</p><p class="big">${s} / ${Q.length}</p><p class="q">${m}</p><div class="row"><button class="btn b-check" id="again">Recommencer</button></div></div>`;
+ document.getElementById('again').onclick=()=>{i=0;sel=null;done=false;hint=false;res=[];draw()};
+}
+draw();
+}
+</script>
+</body>
+</html>
