@@ -55,6 +55,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Andika,"Comic 
 .big{font-size:56px;font-weight:700;color:var(--blue);margin:6px 0}
 .pop{animation:pop .35s ease}
 @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .15em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .25em}
 </style>
 <div class="wrap">
   <div class="top"><h1>Je révise : les fractions</h1><div class="dots" id="dots" aria-label="Progression"></div></div>
@@ -65,7 +67,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Andika,"Comic 
 const Q=[{"q":"Une pizza est coupée en 4 parts égales. Je mange 1 part. J'ai mangé :","o":["un demi","un tiers","un quart"],"a":2,"h":"4 parts égales : chaque part est un quart.","e":"1 part sur 4 = un quart (1/4).","w":{"0":"Un demi, c'est 1 part sur 2.","1":"Un tiers, c'est 1 part sur 3."}},{"q":"Comment écrit-on « trois quarts » ?","o":["3/3","3/4","4/3"],"a":1,"h":"On écrit d'abord le nombre de parts prises.","e":"Trois quarts s'écrit 3/4.","w":{"0":"3/3, c'est trois tiers.","2":"4/3, c'est quatre tiers."}},{"q":"Dans 2/5, combien de parts égales a-t-on fait ?","o":["2","5"],"a":1,"h":"Le nombre du bas dit en combien de parts on coupe.","e":"On a coupé en 5 parts égales et on en prend 2.","w":{"0":"2, c'est le nombre de parts prises."}},{"q":"Comment se lit 1/2 ?","o":["un deux","un quart","un demi"],"a":2,"h":"1 part sur 2.","e":"1/2 se lit « un demi ».","w":{"0":"On ne dit pas « un deux ».","1":"Un quart, c'est 1/4."}},{"q":"Quelle fraction est la plus grande ?","o":["1/4","3/4"],"a":1,"h":"Même nombre de parts : qui en prend le plus ?","e":"3 quarts, c'est plus que 1 quart.","w":{"0":"1/4, c'est une seule part."}},{"q":"Quel signe ? 2/6 … 5/6","o":["<",">"],"a":0,"h":"Même nombre en bas : compare les nombres du haut.","e":"2 < 5 donc 2/6 < 5/6.","w":{"1":"2 parts, c'est moins que 5 parts."}},{"q":"Quelle fraction est égale à 1 (une unité entière) ?","o":["1/4","4/1","4/4"],"a":2,"h":"Toutes les parts sont prises.","e":"4 quarts, c'est la pizza entière : 4/4 = 1.","w":{"0":"1/4, c'est une seule part.","1":"Cherche « toutes les parts »."}},{"q":"Une tablette a 8 carrés égaux. J'en mange 3. J'ai mangé :","o":["3/5","3/8","8/3"],"a":1,"h":"En combien de carrés est coupée la tablette ?","e":"3 carrés sur 8 : 3/8.","w":{"0":"La tablette a 8 carrés, pas 5.","2":"Le nombre de parts prises se met en haut."}}];
 let i=0,sel=null,done=false,hint=false,res=[];
 const card=document.getElementById('card'),dots=document.getElementById('dots');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc0=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>esc0(s).replace(/(\d+)\/(\d+)/g,'<span class="fr" role="math" aria-label="$1 sur $2"><span>$1</span><span>$2</span></span>');
 function drawDots(){dots.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'ko':k===i?'on':''}"></span>`).join('')}
 function draw(){
  drawDots();
